@@ -1,0 +1,224 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+enum enQuezLevel { Easy = 1, Med = 2, Hard = 3};
+enum enOPType { Add = 1, Sub = 2, Mul = 3, Div = 4 };
+
+struct stGameResult {
+	short NumberOfQuestions = 0;
+	enQuezLevel QuestionLevl;
+	enOPType OPType;
+	short NumberOfRightAnswers = 0;
+	short NumberOfWrongAnswers = 0;
+};
+
+int RandomNumber(int from, int to) {
+	int Rand = rand() % (to - from + 1) + from;
+	return Rand;
+}
+
+short HwoManyQuestions(){
+	short QZ;
+	do {
+		cout << "How Many Questions do you want to answer ? ";
+		cin >> QZ;
+	} while (QZ < 1 || QZ>100);
+	return QZ;
+}
+
+enQuezLevel choiceOFQzLevel() {
+	if (enQuezLevel::Easy)
+		return(enQuezLevel)RandomNumber(1, 10);
+	else if (enQuezLevel::Med) 
+		return (enQuezLevel)RandomNumber(1, 30);
+	else if (enQuezLevel::Hard)
+		return (enQuezLevel)RandomNumber(31, 100);
+	else
+		return(enQuezLevel)RandomNumber(1, 100);
+}
+
+enOPType OpertionTypes(short A,short B) {
+	stGameResult GameResult;
+	switch (GameResult.OPType)
+	{
+	case enQuezLevel::Easy:
+		if (enOPType::Add) {
+			A + B;
+			return (enOPType)(char)'+';
+		}
+		else if (enOPType::Div)
+		{
+			A / B;
+		return (enOPType)(char)'/';
+		}
+		else if (enOPType::Mul)
+		{
+			A* B;
+		return (enOPType)(char)'*';
+		}
+		else if (enOPType::Sub)
+		{
+			A - B;
+			return (enOPType)(char)'-';
+		}
+		else
+			return (enOPType)RandomNumber(1, 4);
+
+		break;
+	
+	case enQuezLevel::Med:
+		if (enOPType::Add) {
+			A + B;
+			return (enOPType)(char)'+';
+		}
+		else if (enOPType::Div)
+		{
+			A / B;
+		return (enOPType)(char)'/';
+		}
+		else if (enOPType::Mul)
+		{
+			A* B;
+		return (enOPType)(char)'*';
+		}
+		else if (enOPType::Sub)
+		{
+			A - B;
+			return (enOPType)(char)'-';
+		}
+		else
+			return (enOPType)RandomNumber(1, 4);
+
+		break;case enQuezLevel::Hard:
+		if (enOPType::Add) {
+			A + B;
+			return (enOPType)(char)'+';
+		}
+		else if (enOPType::Div)
+		{
+			A / B;
+		return (enOPType)(char)'/';
+		}
+		else if (enOPType::Mul)
+		{
+			A* B;
+		return (enOPType)(char)'*';
+		}
+		else if (enOPType::Sub)
+		{
+			A - B;
+			return (enOPType)(char)'-';
+		}
+		else
+			return (enOPType)RandomNumber(1, 4);
+
+		break;
+
+		
+		
+	}
+	
+}
+
+enQuezLevel ChooseLevel() {
+	short Level = 0;
+	do{
+	cout << "Enter Question Type :[1]:Easy , [2]:Mid , [3]:Hard :";
+	cin >> Level;
+	} while (Level < 1 || Level>3);
+	return (enQuezLevel)Level;
+}
+
+string LevelName(enQuezLevel Level) {
+	string arrLevel[3] = { "Easy", "Mid", "Hard" };
+	return arrLevel[Level - 1];
+} 
+
+enOPType ChooseOPType() {
+	short OPType = 0;
+	do {
+		cout << "Enter Question Type :[1]:Add , [2]:Sub , [3]:Mul ,[4]:Div :";
+		cin >> OPType;
+	} while (OPType < 1 || OPType>4);
+	return (enOPType)OPType;
+}
+
+string LevelName(enOPType OPType)
+{
+	string arrOPType[4] = { "Add", "Sub", "Mul","Dev" };
+	return arrOPType[OPType - 1];
+}
+
+string Tabs(short NumberOfTabs) {
+	string T = "";
+	for (int i = 1; i < NumberOfTabs; i++) {
+		T += "\t";
+		cout << T;
+	}
+	return T;
+}
+
+stGameResult FillGameResults(short HwoManyQuestions, short A, short B) {
+	stGameResult GameResults;
+
+	GameResults.NumberOfQuestions = HwoManyQuestions;
+	GameResults.QuestionLevl =ChooseLevel();
+	GameResults.OPType = ChooseOPType();
+
+	return GameResults;
+}
+
+stGameResult PlayGame(short HwoManyQuestions,short A,short B)
+{
+	stGameResult GameResults;
+	short Number = 0, TheAnswer = A<<(GameResults.OPType)<<B;
+
+	for (short GameRound = 1; GameRound <HwoManyQuestions; GameRound++)
+	{
+		cout << "Question["<<GameRound<<"/" <<HwoManyQuestions<<" ] : \n";
+		cout << endl << endl << Tabs(3) << A << endl << endl << B << GameResults.OPType << endl<< endl<<"_____________\n";
+		cin >> Number;
+		
+		if (Number == TheAnswer)
+			"Right Answer :)";
+		else 
+			"Wrong Answer :(";
+		"The Right answer is :" + TheAnswer;
+	}
+	return FillGameResults(HwoManyQuestions, A, B);
+}
+
+void ResetScreen()
+{
+	system("cls");
+	system("color 0F");
+}
+
+void StartGame()     
+{
+	short A, B;
+
+	char PlayAgain = 'Y';
+	do {
+		ResetScreen();
+
+		stGameResult GameResults = PlayGame(HwoManyQuestions(), A, B);
+		
+		cout << endl << Tabs(3) << "Do you want to play again ? Y/N ? ";
+		cin >> PlayAgain;
+
+	} while (PlayAgain == 'Y' || PlayAgain == 'y');
+
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	StartGame();
+
+	return 0;
+}
+
+

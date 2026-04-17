@@ -1,0 +1,43 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+float ReadNumber() {
+	float Number;
+	cout << "\nPlease enter a float number ? \n";
+	cin >> Number;
+	return Number;
+}
+
+float GetFractionNumber(float Number) {
+	//      10.7  -  10   =  0.7
+	return Number - int(Number);
+}
+
+int MyRound(float Number) {
+	int IntPart;
+	 IntPart = int(Number);
+	float FractionPart = GetFractionNumber(Number);
+	if (abs(FractionPart) >= .5) {  
+		if (Number > 0)
+			return ++IntPart;
+		else
+			return --IntPart;
+	}
+	else
+	{
+		return IntPart;
+	}
+	
+}
+
+int main() {
+	float Point ;
+	float Number = ReadNumber();
+	cout << "My Round Result : " << MyRound(Number) << endl;
+	cout <<"C++ round Result : " << round(Number) << endl;
+	
+	return 0;
+}
+
+

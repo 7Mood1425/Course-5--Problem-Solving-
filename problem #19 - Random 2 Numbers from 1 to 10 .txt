@@ -1,0 +1,23 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+int RandomNumber(int from, int to) {
+	int Rand = rand() % (to - from + 1) + from;
+	return Rand;
+}
+
+int main() {
+	srand((unsigned)time(NULL));
+
+	
+	cout << RandomNumber(30, 70)<<endl;
+	cout << RandomNumber(30, 70) << endl;
+	cout << RandomNumber(30, 70) << endl;
+
+
+
+return 0;
+}   
+
+

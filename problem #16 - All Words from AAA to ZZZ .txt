@@ -1,0 +1,28 @@
+#include<iostream>
+using namespace std;
+#include<string>
+
+
+void PrintWordsFromAAAtoZZZ() {
+	string word = "";
+	cout << endl;
+
+	for (int i = 65 ; i <= 90; i++) {
+		for (int j = 65; j <= 90; j++) {   
+			for (int a = 65; a <= 90; a++) {
+				word += char(i);                    //  anothor sul===>  cout << char(i) << char(j) <<char(a)<< endl;
+				word += char(j);                                
+				word += char(a);        
+				cout << word << endl;
+				word ="";
+			}
+		}
+		cout << "\n________________________________________\n";
+	}
+}
+int main() {
+	PrintWordsFromAAAtoZZZ();
+
+}
+
+

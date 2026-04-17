@@ -1,0 +1,86 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+int ReadNumber() {
+	int Number;
+	cout << "\nPlease enter a number ? \n";
+	cin >> Number;
+	return Number;
+}
+
+void AddArrayElement(int Number, int arr[100], int& arrlength) {
+	arrlength++;
+	arr[arrlength - 1] = Number;
+}
+
+short FindNumberPositionInArray(int arr[100], int arrlength, int Number) {
+	for (int i = 0; i < arrlength; i++) {
+		if (Number == arr[i])
+			return i;
+	}return -1;
+}
+
+bool IsNumberInArray(int Number,int arr[100], int arrlength ) {
+	return FindNumberPositionInArray(arr, arrlength, Number) != -1;
+
+}
+
+
+
+void ReadArray(int arr[100], int& arrlength) {
+	cout << "\nEnter number of enlements : ";
+	cin >> arrlength;
+
+	for (int i = 0; i < arrlength; i++) {
+		cout << "Element [" << i + 1 << "] : ";
+		cin >> arr[i];
+	}
+}
+
+
+
+هذا حل بطريقه ثانيه 
+//void InputUserNumbersInArray(int arr[100], int& arrlength) {
+	//bool AddMore;
+	//do {
+	///	AddArrayElement(ReadNumber(), arr, arrlength);
+	//	cout << "\nDo you Want to add more numbers ? [0]:No,[1]Yes ? \n";
+	//	cin >> AddMore;
+	//} while (AddMore);
+//}
+
+void PrintArray(int arr[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		cout << arr[i] << " ";
+	}
+}
+
+void CopyDistinctNumbers(int arrSource[100], int arrDestination[100], int arrlength, int& arrDestinationlength) {
+	for (int i = 0; i < arrlength; i++) {
+		if (!IsNumberInArray(arrSource[i],arrDestination,arrDestinationlength)) {
+			AddArrayElement(arrSource[i], arrDestination, arrDestinationlength);
+		}
+	}
+}
+
+int main() {
+
+	int arr[100], arrlength = 0;
+	int arr2length = 0;int arr2[100];
+
+	ReadArray(arr, arrlength);
+	cout << endl;
+	
+	cout << " \nArray 1 elements : \n";
+	PrintArray(arr, arrlength);
+
+	CopyDistinctNumbers(arr, arr2, arrlength, arr2length);
+	cout << " \nArray 2 Distinct Numbers : \n";
+
+	PrintArray(arr2, arr2length);
+
+	return 0;
+}
+
+

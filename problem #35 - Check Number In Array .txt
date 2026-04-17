@@ -1,0 +1,78 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+int ReadPositiveNumber(string message) {
+	int number = 0;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number <= 0);
+
+	return number;
+}
+
+int RandomNumber(int from, int to) {
+	int Rand = rand() % (to - from + 1) + from;
+	return Rand;
+}
+
+void ReadArray(int arr[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		arr[i] =RandomNumber(1,100);
+	}
+}
+
+void PrintArray(int arr[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		cout << arr[i] << " ";
+	}
+}
+
+short FindNumberPositionInArray(int arr[100], int arrlength, int Number) {
+	for (int i = 0; i < arrlength; i++) {
+		if (Number == arr[i])
+			return i;
+	}return -1;
+}
+
+bool IsNumberInArray(int arr[100], int arrlength, int Number) {
+	return FindNumberPositionInArray(arr, arrlength, Number)!=-1;
+
+}
+
+int ReadNumber() {
+	int number;
+	cout << "Please enter a number you looking for :\n";
+	cin >> number;
+	return number;
+}
+
+int main() {
+	srand((unsigned)time(NULL));
+
+	int arr[100];
+	int arrlength = ReadPositiveNumber("How many element you want ? \n");
+
+	ReadArray(arr, arrlength);
+	cout << endl;
+	cout << "\nArray 1 elements : \n";
+	PrintArray(arr, arrlength);
+	cout << endl << endl;
+	
+	int number = ReadNumber();	
+
+	cout << "Number you looking for is : " << number << endl;
+
+	if (!IsNumberInArray(arr, arrlength, number)
+)
+		cout << "Number Not found :(\n";
+	else {
+		cout << "Yes the Number is found :-) \n\n";
+	}
+	return 0;
+}
+
+

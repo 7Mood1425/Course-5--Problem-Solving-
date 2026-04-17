@@ -1,0 +1,33 @@
+#include<iostream>
+using namespace std;
+#include<string>
+
+int ReadPositiveNumber(string message) {
+	int number = 0;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number <= 0);
+
+	return number;
+}
+
+int SumOfDigits(int number) {
+	int Reminder = 0;
+	int Sum = 0;
+	while (number > 0) {
+		Reminder = number % 10;
+		number = number / 10;
+		Sum += Reminder;
+	}
+		return Sum;
+}
+
+int main() {
+	cout << "\nSum Of Digits = " << SumOfDigits(ReadPositiveNumber("please enter a number  : ")) << endl;
+	return 0;
+}
+
+

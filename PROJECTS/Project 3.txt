@@ -1,0 +1,32 @@
+#include<iostream>
+using namespace std;
+#include<vector>
+ #include<iomanip>
+
+enum enOrder { Kabsah = 1, Pizza = 2, Burger = 3 };
+
+enOrder Header() {
+	short OrderNumber = 1;
+
+	cout << "                      <^;^> Welcome Dear in ASR Restaurant <^;^>   "   <<endl;
+
+	cout << "\n ________________________________________________________________________________" << endl;;
+	cout << "|" << setw(27) << "|" << setw(27) << "|" << setw(27)<<"|"<<endl;
+	cout << "|" << setw(16) << " 1- Kabsah" << setw(11) << "|" << setw(17) << " 2- Pizza" << setw(10) << "|" << setw(17) << " 3- Burger" << setw(10) << "|" << endl;
+	cout <<"|__________________________|__________________________|__________________________|" << endl;
+	cout << "\n                          Please Choose your Order Number ? ";
+	cin >> OrderNumber;
+	cout << "\n ________________________________________________________________________________" << endl;;
+	return (enOrder)OrderNumber;
+}
+
+
+
+
+
+int main() {  
+	
+	Header();
+	return 0;
+}
+

@@ -1,0 +1,51 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+int RandomNumber(int from, int to) {
+	int Rand = rand() % (to - from + 1) + from;
+	return Rand;
+}
+
+void FillArrayWithRandomNumber(int arr[100], int& arrlength) {
+	cout << "Please enter number of element : ";
+	cin >> arrlength;
+	for (int i = 0; i < arrlength; i++) {
+		arr[i] = RandomNumber(1, 100);
+	}
+}
+
+void PrintArray(int arr[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		cout << arr[i] << " ";
+	}
+}
+
+int SumArray(int arr[100], int arrlength) {
+	int Sum = 0;
+
+	for (int i = 0; i < arrlength; i++) {
+		Sum += arr[i];
+
+	}return Sum;
+}
+
+int main() {
+	srand((unsigned)time(NULL));
+
+	int arr[100], arrlength;
+
+	FillArrayWithRandomNumber(arr, arrlength);
+
+	cout << "  Array elements : ";
+	PrintArray(arr, arrlength);
+
+	cout << endl;
+	cout << " \n Sum of all numbers is : ";
+	cout << SumArray(arr, arrlength) << endl;
+
+
+	return 0;
+}
+
+

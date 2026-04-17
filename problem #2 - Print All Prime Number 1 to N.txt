@@ -1,0 +1,47 @@
+#include<iostream>
+using namespace std;
+#include<string>
+
+enum enPrimeOrnot { Prime = 1, NotPrime = 2 };
+
+
+int ReadPositiveNumber(string message) {
+	int number = 0;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number <= 0);
+
+	return number;
+
+}
+
+enPrimeOrnot CheckPrime(int number) {
+
+	int M = round(number / 2);
+	for (int i = 2; i <= M; i++) {
+		if (number % i == 0)
+			return enPrimeOrnot::NotPrime;
+	}
+	return enPrimeOrnot::Prime;
+}
+
+void PrintPrimeNumberFrom1toN(int number) {
+	cout << endl << "The Prime numbers from " << 1 << " to " << number << endl;
+	cout << "\t are : "<<endl;
+		for (int i = 1; i <= number; i++){
+			if (CheckPrime(i) == enPrimeOrnot::Prime) {
+				cout << i << endl;
+			}
+
+	    }
+}
+int main() {
+	PrintPrimeNumberFrom1toN(ReadPositiveNumber("please enter a positive number : "));
+
+	return 0;
+}
+
+

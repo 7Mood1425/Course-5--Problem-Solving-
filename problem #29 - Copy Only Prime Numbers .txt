@@ -1,0 +1,69 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+enum enPrimeOrnot { Prime = 1, NotPrime = 2 };
+
+enPrimeOrnot CheckPrime(int number) {
+
+	int M = round(number / 2);
+	for (int i = 2; i <= M; i++) {
+		if (number % i == 0)
+			return enPrimeOrnot::NotPrime;
+	}
+return enPrimeOrnot::Prime;
+}
+
+int RandomNumber(int from, int to) {
+	int Rand = rand() % (to - from + 1) + from;
+	return Rand;
+}
+
+void FillArrayWithRandomNumber(int arr[100], int &arrlength) {
+	cout << "Please enter number of element : ";
+	cin >> arrlength;
+	for (int i = 0; i < arrlength;i++) {
+		arr[i] = RandomNumber(1, 100);
+	}
+}
+
+void PrintArray(int arr[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		cout << arr[i] << " ";
+	}
+}
+
+void CopyOnlyPrimeNumber(int arrSource[100], int arrDestination[100], int arrlength,int &arr2length) {
+	int counter = 0;
+	for (int i = 0; i < arrlength; i++) {
+		if (CheckPrime(arrSource[i]) == enPrimeOrnot::Prime) {
+			arrDestination[counter] = arrSource[i];
+			counter++;
+		}
+
+	}arr2length = counter--;
+	
+}
+
+int main() {
+	srand((unsigned)time(NULL));
+	
+	int arr[100], arrlength;
+  FillArrayWithRandomNumber(arr, arrlength);
+
+  cout << endl;
+  int arr2[100], arr2length = 0;
+  
+
+  CopyOnlyPrimeNumber(arr, arr2, arrlength, arr2length);
+
+
+  cout << "\narray elments : \n";
+  PrintArray(arr, arrlength);
+  cout << "\nOnly prime number copy :\n";
+	  PrintArray(arr2, arr2length);
+ cout << endl;
+
+return 0;
+}   
+
+

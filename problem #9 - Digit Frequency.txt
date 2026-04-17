@@ -1,0 +1,51 @@
+#include<iostream>
+using namespace std;
+#include<string>
+
+int ReadPositiveNumber(string message) {
+	int number = 0;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number <= 0);
+
+	return number;
+}
+
+int CountDigitFrequency(short DigitToCheck, int Number) {
+	int FreqCount = 0, Remainder = 0;
+
+	while (Number > 0)
+	{
+		Remainder = Number % 10;
+		Number = Number / 10;
+		if (DigitToCheck == Remainder) {
+			FreqCount++;
+		}
+	}
+	return FreqCount;
+
+}
+
+void PrintAllDigitFrequnecey(int Number) {
+
+	cout << endl;
+	for (int i = 0; i < 10; i++) {
+		short DigitFrequency = 0;
+		 DigitFrequency = CountDigitFrequency(i, Number);
+
+		if (DigitFrequency > 0) {
+			cout << " Digit " << i << " Ferquency is " << DigitFrequency << " Time(s)\n ";
+		}
+	}
+}
+
+int main() {
+	int Number = ReadPositiveNumber("please enter a number : ");
+	PrintAllDigitFrequnecey(Number);
+	return 0;
+}
+
+

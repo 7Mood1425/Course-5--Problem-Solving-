@@ -1,0 +1,33 @@
+#include<iostream>
+using namespace std;
+#include<string>
+int ReadPositiveNumber(string message) {
+	int number = 0;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number <= 0);
+
+	return number;
+}
+
+//inverted Number=======>معناه الرقم مقلوب يبدا من 6 لل 1
+void PrintInvertedNumberPattern(int number) {
+	cout << endl;
+	for (int i = number; i >= 1; i--) {
+		for (int j = i; j >= 1; j--) {   // anther sul=>   for(int j=1;j<=i;j++)
+
+			cout << i << " ";
+		}
+		cout << "\n";
+	}
+}
+
+int main() {
+	PrintInvertedNumberPattern(ReadPositiveNumber("Please enter a number : "));
+
+}
+
+

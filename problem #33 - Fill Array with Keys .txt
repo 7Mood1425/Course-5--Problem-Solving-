@@ -1,0 +1,85 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+enum enCharType { SmallLetter = 1, CapitalLetter = 2, SpecialCharacter = 3, Digit = 4 };
+
+int RandomNumber(int from, int to) {
+	int Rand = rand() % (to - from + 1) + from;
+	return Rand;
+}
+
+char GetRandomCharacter(enCharType CharType) {
+	switch (CharType)
+	{
+	case enCharType::CapitalLetter:
+		return char(RandomNumber(65, 90));
+
+	case enCharType::SmallLetter:
+		return char(RandomNumber(97, 122));
+
+	case enCharType::SpecialCharacter:
+		return char(RandomNumber(33, 47));
+
+	case enCharType::Digit:
+		return char(RandomNumber(48, 57));
+	}
+}
+
+int ReadPositiveNumber(string message) {
+	int number = 0;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number <= 0);
+
+	return number;
+}
+
+string GenrateWord(enCharType CharType, short length) {
+	string Word = "";
+
+	for (int i = 1; i <= length; i++) {
+		Word += GetRandomCharacter(CharType);
+	}return Word;
+}
+
+string GenrateKey() {
+	string Key = "";
+	Key = GenrateWord(enCharType::CapitalLetter, 5) + "-";
+	Key += GenrateWord(enCharType::CapitalLetter, 5) + "-";
+	Key += GenrateWord(enCharType::CapitalLetter, 5) + "-";
+	Key += GenrateWord(enCharType::CapitalLetter, 5);
+	return Key;
+}
+
+void PrintStringArray(string arr[100],int arrlenght) {
+	for (int i = 0; i < arrlenght; i++) {
+		cout << "Array [" << i+1 << "]: ";   //here i aded 1 to print in console from 1 to 10 without 1 it will print from1 to 10;
+		cout << arr[i] << endl;
+		
+	}
+}
+
+void FillArrayWithKeys(string arr[100], int arrlenght) {
+	for (int i = 0; i < arrlenght; i++) {
+		arr[i] = GenrateKey();
+	}
+}
+
+
+int main() {
+	srand((unsigned)time(NULL));
+	string arr[100];int arrlenght;
+		
+
+	arrlenght= ReadPositiveNumber("How many keys do you want to genrate ?\n");
+	FillArrayWithKeys(arr, arrlenght );
+
+	PrintStringArray(arr, arrlenght);
+	return 0;
+}
+
+

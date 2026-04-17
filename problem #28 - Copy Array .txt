@@ -1,0 +1,60 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+int RandomNumber(int from, int to) {
+	int Rand = rand() % (to - from + 1) + from;
+	return Rand;
+}
+
+void FillArrayWithRandomNumber(int arr[100], int &arrlength) {
+	cout << "Please enter number of element : ";
+	cin >> arrlength;
+	for (int i = 0; i < arrlength;i++) {
+		arr[i] = RandomNumber(1, 100);
+	}
+}
+
+void PrintArray(int arr[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		cout << arr[i] << " ";
+	}
+}
+
+//void  CopyArray(int arr[100], int arrlength) {
+//	 PrintArray(arr, arrlength);                    <=========this is my way in solving
+//}
+
+void Copyarray(int arrSource[100], int arrDestination[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		arrDestination[i] = arrSource[i];
+	}
+}
+
+
+
+int main() {
+	srand((unsigned)time(NULL));
+
+	int arr[100], arrlength;
+	
+  FillArrayWithRandomNumber(arr, arrlength);
+
+  cout << endl;
+  int arr2[100];
+  Copyarray(arr, arr2, arrlength);
+
+  cout << " \nArray 1 elements : \n";
+   PrintArray(arr, arrlength);
+  cout << " \nArray 2 elements after copy : \n";
+  PrintArray(arr2, arrlength);
+
+
+  /*cout << " \nArray 2 elements after copy : \n";
+  CopyArray(arr, arrlength); */                          //<=========this is my way in solving
+  cout << endl;
+
+return 0;
+}   
+
+

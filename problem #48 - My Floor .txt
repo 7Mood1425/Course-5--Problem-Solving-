@@ -1,0 +1,27 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+float ReadNumber() {
+	float Number;
+	cout << "\nPlease enter a float number ? \n";
+	cin >> Number;
+	return Number;
+}
+ 
+float MyFloor(float Number) {
+	if (Number > 0)
+		return int(Number);
+	else
+		return int(Number) - 1;
+}
+
+int main() {
+	float Number = ReadNumber();
+	cout << "My Floor Result : " << MyFloor(Number) << endl;
+	cout << "C++ Floor Result : " << floor(Number) << endl;
+
+	return 0;
+}
+
+

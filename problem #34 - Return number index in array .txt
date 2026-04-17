@@ -1,0 +1,78 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+int ReadPositiveNumber(string message) {
+	int number = 0;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number <= 0);
+
+	return number;
+}
+
+int RandomNumber(int from, int to) {
+	int Rand = rand() % (to - from + 1) + from;
+	return Rand;
+}
+
+void FillArrayWithRandomNumber(int arr[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		arr[i] = RandomNumber(1, 100);
+	}
+}
+
+void PrintArray(int arr[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		cout << arr[i] << " ";
+	}
+}
+
+short FindNumberPositionInArray(int arr[100], int arrlength, int Number) {
+	for (int i = 0; i < arrlength; i++) {
+		if (arr[i] == Number)
+			return i;
+	}return -1;
+}
+
+int ReadNumber() {
+	int number;
+	cout << "Please enter a  number to search for? \n";
+	cin >> number;
+	return number;
+}
+
+int main() {
+	srand((unsigned)time(NULL));
+
+	int arr[100];
+	int arrlength = ReadPositiveNumber("How many element you want ? \n");
+
+	FillArrayWithRandomNumber(arr, arrlength);
+	cout << endl;
+
+	cout << "\nArray 1 elements : \n";
+	PrintArray(arr, arrlength);
+	cout << endl << endl;
+
+	int Number = ReadNumber();
+	cout << "\nNumber you looking for is " << Number << endl;
+
+	short NumberPosition = FindNumberPositionInArray(arr, arrlength, Number);
+
+	if (NumberPosition == -1)
+		cout << "The Number Not Found :\n(";
+	else {
+		cout << "The Number found at Position : " << NumberPosition << endl;
+		cout << "The Number Found its Order : " << NumberPosition + 1 << endl;
+	}
+
+
+
+	return 0;
+}
+
+

@@ -1,0 +1,47 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+int RandomNumber(int from, int to) {
+	int Rand = rand() % (to - from + 1) + from;
+	return Rand;
+}
+
+void FillArrayWithRandomNumber(int arr[100], int& arrlength) {
+	cout << "Please enter how many number you want ? ";
+	cin >> arrlength;
+	for (int i = 0; i < arrlength; i++) {
+		arr[i] = RandomNumber(1, 100);
+	}
+}
+
+void PrintArray(int arr[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		cout << arr[i] << " ";
+	}
+}
+
+int MaxNumber(int arr[100], int arrlength) {
+	int Max = 0;
+	for (int i = 0; i < arrlength; i++) {
+
+		if (arr[i] > Max) {
+			Max = arr[i];
+		}
+	}return Max;
+}
+
+int main() {
+	srand((unsigned)time(NULL));
+	int arr[100], arrlength;
+
+	FillArrayWithRandomNumber(arr, arrlength);
+	cout << " Array elments : ";
+	PrintArray(arr, arrlength);
+	cout << "\nMax array is ";
+	cout << MaxNumber(arr, arrlength)<<endl;
+
+	return 0;
+}
+
+

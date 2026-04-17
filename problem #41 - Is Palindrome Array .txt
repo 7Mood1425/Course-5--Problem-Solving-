@@ -1,0 +1,75 @@
+#include<iostream>
+using namespace std;
+#include<cstdlib>
+
+int ReadNumber() {
+	int Number;
+	cout << "\nPlease enter a number ? \n";
+	cin >> Number;
+	return Number;
+}
+
+void AddArrayElement(int Number, int arr[100], int& arrlength) {
+	arrlength++;
+	arr[arrlength - 1] = Number;
+}
+
+
+bool IsPalindromeNumber(int arr[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		if (arr[i] != arr[arrlength - 1 - i]) {
+			return false;
+		}
+
+	}
+	return true;
+}
+
+void ReadArray(int arr[100], int& arrlength) {
+	cout << "\nEnter number of enlements : ";
+	cin >> arrlength;
+
+	for (int i = 0; i < arrlength; i++) {
+		cout << "Element [" << i + 1 << "] : ";
+		cin >> arr[i];
+	}
+}
+
+//void InputUserNumbersInArray(int arr[100], int& arrlength) {            <===== this another way to read Array from the user
+//	bool AddMore;
+//	do {
+//		AddArrayElement(ReadNumber(), arr, arrlength);
+//		cout << "\nDo you Want to add more numbers ? [0]:No,[1]Yes ? \n";
+//		cin >> AddMore;
+//	} while (AddMore);
+//}
+
+void PrintArray(int arr[100], int arrlength) {
+	for (int i = 0; i < arrlength; i++) {
+		cout << arr[i] << " ";
+	}
+}
+
+int main() {
+
+	int arr[100], arrlength = 0;
+
+
+	//InputUserNumbersInArray(arr, arrlength);   =====>use this if we use the function InputUserNumbersInArray;
+	ReadArray(arr, arrlength);
+
+	cout << " \nArray 1 elements : \n";
+	PrintArray(arr, arrlength);
+
+	cout << endl << endl;
+
+	if (IsPalindromeNumber(arr, arrlength))
+		cout << "Yes Array is Palindrome \n";
+	else {
+		cout << "No Array is not Palindrome  \n";
+	}
+
+	return 0;
+}
+
+

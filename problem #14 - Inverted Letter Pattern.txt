@@ -1,0 +1,32 @@
+#include<iostream>
+using namespace std;
+#include<string>
+int ReadPositiveNumber(string message) {
+	int number = 0;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number <= 0);
+
+	return number;
+}
+
+void PrintInvertedLetterPattern(int number) {
+	cout << endl;
+
+	for (int i = 65 + number -1; i >= 65; i--) {
+		for (int j = 65; j <= i; j++) {
+			cout << char(i) << " ";
+		}cout << endl;
+	}
+
+
+}
+int main() {
+	PrintInvertedLetterPattern(ReadPositiveNumber("Please enter a number : "));
+
+}
+
+

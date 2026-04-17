@@ -1,0 +1,43 @@
+#include<iostream>
+using namespace std;
+#include<string>
+
+string ReadText() {
+	string Text;
+	cout << "Please enter your name : ";
+	getline(cin, Text);
+
+	return Text;
+}
+
+string EncryptText(string Text, short EncryptionKey) {
+	for (int i = 0; i <= Text.length(); i++) {
+
+		Text[i] = char((int)Text[i] + EncryptionKey);
+
+	}return Text;
+}
+string DecryptText(string Text, short EncryptionKey) {
+	for (int i = 0; i <= Text.length(); i++) {
+		Text[i] = char((int)Text[i] - EncryptionKey);
+
+	}
+	return Text;
+}
+
+int main() {
+	const short EncryptionKey = 2;    //This is the key.     نقدم كل حرف 2 يعني A=C,B=D.
+
+	string Text = ReadText();
+	string TextAfterEncryption = EncryptText(Text, EncryptionKey);
+	string TextAfterDecryption = DecryptText(TextAfterEncryption, EncryptionKey);
+
+	cout << "\nText before Encrypation : " << Text << endl;
+	cout << "\nText After Encrypation  : " << TextAfterEncryption << endl;
+	cout << "\n Text After Decryption  : " << TextAfterDecryption << endl;
+
+
+
+}
+
+
